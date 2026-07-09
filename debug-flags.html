@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<base href=".">
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<title>Debug flags</title>
+
+<link rel="stylesheet" href="assets/css/dark-frontend.css" type="text/css" title="dark">
+<link rel="alternate stylesheet" href="assets/css/light-frontend.css" type="text/css" title="light">
+<link rel="stylesheet" href="assets/css/bootstrap-toc.min.css" type="text/css">
+<link rel="stylesheet" href="assets/css/jquery.mCustomScrollbar.css">
+<link rel="stylesheet" href="assets/js/search/enable_search.css" type="text/css">
+
+
+<link rel="stylesheet" href="assets/css/prism-tomorrow.css" type="text/css" title="dark">
+
+<link rel="alternate stylesheet" href="assets/css/prism.css" type="text/css" title="light">
+
+<script src="assets/js/mustache.min.js"></script>
+<script src="assets/js/jquery.js"></script>
+<script src="assets/js/bootstrap.js"></script>
+<script src="assets/js/scrollspy.js"></script>
+<script src="assets/js/typeahead.jquery.min.js"></script>
+<script src="assets/js/search.js"></script>
+<script src="assets/js/compare-versions.js"></script>
+<script src="assets/js/jquery.mCustomScrollbar.concat.min.js"></script>
+<script src="assets/js/bootstrap-toc.min.js"></script>
+<script src="assets/js/jquery.touchSwipe.min.js"></script>
+<script src="assets/js/anchor.min.js"></script>
+<script src="assets/js/tag_filtering.js"></script>
+<script src="assets/js/language_switching.js"></script>
+<script src="assets/js/styleswitcher.js"></script>
+
+<script src="assets/js/lines_around_headings.js"></script>
+
+<script src="assets/js/prism-core.js"></script>
+<script src="assets/js/prism-autoloader.js"></script>
+<script src="assets/js/prism_autoloader_path_override.js"></script>
+<script src="assets/js/trie.js"></script>
+
+
+</head>
+
+<body class="no-script
+">
+
+<script>
+$('body').removeClass('no-script');
+</script>
+
+<nav class="navbar navbar-fixed-top navbar-default" id="topnav">
+	<div class="container-fluid">
+		<div class="navbar-right">
+			<a id="toc-toggle">
+				<span class="glyphicon glyphicon-menu-right"></span>
+				<span class="glyphicon glyphicon-menu-left"></span>
+			</a>
+			<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-wrapper" aria-expanded="false">
+				<span class="sr-only">Toggle navigation</span>
+				<span class="icon-bar"></span>
+				<span class="icon-bar"></span>
+				<span class="icon-bar"></span>
+			</button>
+			<span title="light mode switch" class="glyphicon glyphicon-sunglasses pull-right" id="lightmode-icon"></span>
+			<form class="navbar-form pull-right" id="navbar-search-form">
+                               <div class="form-group has-feedback">
+                                       <input type="text" class="form-control input-sm" name="search" id="sidenav-lookup-field" placeholder="search" disabled>
+				       <span class="glyphicon glyphicon-search form-control-feedback" id="search-mgn-glass"></span>
+                               </div>
+                        </form>
+		</div>
+		<div class="navbar-header">
+			<a id="sidenav-toggle">
+				<span class="glyphicon glyphicon-menu-right"></span>
+				<span class="glyphicon glyphicon-menu-left"></span>
+			</a>
+			<a id="home-link" href="index.html" class="hotdoc-navbar-brand">
+				<img src="assets/images/home.svg" alt="Home">
+			</a>
+		</div>
+		<div class="navbar-collapse collapse" id="navbar-wrapper">
+			<ul class="nav navbar-nav" id="menu">
+							</ul>
+			<div class="hidden-xs hidden-sm navbar-text navbar-center">
+							</div>
+		</div>
+	</div>
+</nav>
+
+<main>
+<div data-extension="core" data-hotdoc-in-toplevel="True" data-hotdoc-project="tmake" data-hotdoc-ref="debug-flags.html" class="page_container" id="page-wrapper">
+<script src="assets/js/utils.js"></script>
+
+<div class="panel panel-collapse oc-collapsed" id="sidenav" data-hotdoc-role="navigation">
+	<script src="assets/js/full-width.js"></script>
+  <div id="sitenav-wrapper">
+    <iframe src="hotdoc-sitemap.html" id="sitenav-frame"></iframe>
+  </div>
+</div>
+
+<div id="body">
+	<div id="main">
+				    <div id="page-description" data-hotdoc-role="main">
+        <h1 id="debug-flags">Debug flags</h1>
+<p>An important feature of <code>tmake</code> is the high level of introspection provided to determine
+what tmake is doing and <em>why</em>.  The available debug flags can be displayed.</p>
+<pre>
+<span style="color: yellow">$ tmake -d?</span>
+Debug categories:
+  * = Enable all debug (except J, D, X)
+  B = Reasons for targets BUILT (changed commands/targets)
+  C = Cache handling
+  D = Dynamic dependencies (detailed)
+  G = Show dependency graph
+  J = Detailed build state transitions
+  T = Timing
+  X = Build definition tracing
+  b = Reasons for targets BUILT
+  c = Configuration expressions via ifconfig
+  d = Dynamic dependencies
+  g = Show build dependency for each target
+  h = Show hashing
+  j = Parallel (job-based) builds
+  l = Locating sources and targets
+  m = Miscellaneous (locating and parsing of files)
+  n = Reasons for targets NOT built
+  p = Print rules while parsing
+  r = Display rules when triggered
+  v = Variable definition
+  x = Script execution (commands and output)
+</pre>
+<p>Each of these debug flags can be useful in different situations. They are examined in turn below.</p>
+<p>Start with our simple api project:</p>
+<pre>
+<span style="color: yellow">$ ls</span>
+api.c
+api.h
+build.spec
+project.spec
+test-api.c
+</pre>
+<h2 id="dependency-graph">Dependency Graph</h2>
+<pre><code>g    Depencency graph for each target
+</code></pre>
+<p>This option triggers each time a target needs to be built, to show the causation chain that
+led to that target being built. First a normal build.</p>
+<pre>
+<span style="color: yellow">$ tmake </span>
+    Cc                api.o 
+    Cc                test-api.o 
+    Ar                libapi.a 
+    Link              test-api 
+<span style="color: cyan">Built 4 of 5 target(s) in 0.31 seconds</span>
+</pre>
+<p>Now modify one file and explore the causation chain.</p>
+<pre>
+<span style="color: yellow">$ touch api.h</span>
+<span style="color: yellow">$ tmake -dg</span>
+    Cc                test-api.o 
+    Cc                api.o 
+<span style="color: cyan">   47ms </span>[g] <span style="color: yellow">all --&gt; libapi.a</span>
+    Ar                libapi.a 
+<span style="color: cyan">  102ms </span>[g] <span style="color: yellow">all --&gt; test-api</span>
+    Link              test-api 
+<span style="color: cyan">Built 4 of 5 target(s) in 0.31 seconds</span>
+</pre>
+<p>We see that both api.o and test-apio depend on api.h (through dynamic dependency scanning)
+and these dependencies cause api.o and test-api.o to be rebuilt. Next we see that libapi.a
+depends on api.o and so it is rebuilt. And finally we see that test-api depends on both
+test-api.o and libapi.a and at least one has changed, so it is rebuilt.</p>
+<p>The causation chain is shown for each built target from the top level target that caused
+it to be built (in this case the default target, <code>all</code>). This can be different if a specific target is
+given.</p>
+<pre>
+<span style="color: yellow">$ touch api.h</span>
+<span style="color: yellow">$ tmake -dg libapi.a</span>
+    Cc                api.o 
+<span style="color: cyan">   39ms </span>[g] <span style="color: yellow">libapi.a</span>
+    Ar                libapi.a 
+<span style="color: cyan">Built 2 of 5 target(s) in 0.20 seconds</span>
+</pre>
+<h2 id="build-goals">Build goals</h2>
+<pre><code>G    List goals (targets) as they are attempted
+</code></pre>
+<p>This option displays each goal (target) as it is examined in a hierarchical display.
+This is useful as it shows the entire target dependency tree as it is traversed, not
+just the targets that need to be built.</p>
+<pre>
+<span style="color: yellow">$ touch api.h</span>
+<span style="color: yellow">$ tmake -dG</span>
+<span style="color: cyan">   13ms </span>[G] <span style="color: yellow">  all [</span><span style="color: cyan">PHONY</span>]
+<span style="color: cyan">   13ms </span>[G] <span style="color: yellow">    ├── libapi.a [</span><span style="color: cyan">OUTOFDATE</span>]
+<span style="color: cyan">   13ms </span>[G] <span style="color: yellow">    │   └── api.o [</span><span style="color: cyan">OUTOFDATE</span>]
+<span style="color: cyan">   13ms </span>[G] <span style="color: yellow">    └── test-api [</span><span style="color: cyan">OUTOFDATE</span>]
+<span style="color: cyan">   13ms </span>[G] <span style="color: yellow">        ├── libapi.a (already shown)</span>
+<span style="color: cyan">   13ms </span>[G] <span style="color: yellow">        └── test-api.o [</span><span style="color: cyan">OUTOFDATE</span>]
+    Cc                test-api.o 
+    Cc                api.o 
+    Ar                libapi.a 
+    Link              test-api 
+<span style="color: cyan">Built 4 of 5 target(s) in 0.30 seconds</span>
+</pre>
+<h2 id="reasons-built">Reasons built</h2>
+<pre><code>b    Reasons for targets BUILT
+B    Reasons for targets BUILT - changed commands or targets
+</code></pre>
+<p>XXX Need some text here for -db</p>
+<pre>
+<span style="color: yellow">$ touch api.h</span>
+<span style="color: yellow">$ tmake -db</span>
+<span style="color: cyan">   13ms </span>[b] <span style="color: yellow">Building all</span>
+<span style="color: cyan">   14ms </span>[b] <span style="color: yellow">api.o needs building: changed deps api.h</span>
+<span style="color: cyan">   14ms </span>[b] <span style="color: yellow">libapi.a needs building: changed deps api.o</span>
+<span style="color: cyan">   14ms </span>[b] <span style="color: yellow">test-api.o needs building: changed deps api.h</span>
+<span style="color: cyan">   14ms </span>[b] <span style="color: yellow">test-api needs building: changed deps libapi.a test-api.o</span>
+<span style="color: cyan">   14ms </span>[b] <span style="color: yellow">all is phony, so rebuilding</span>
+    Cc                test-api.o 
+    Cc                api.o 
+    Ar                libapi.a 
+    Link              test-api 
+<span style="color: cyan">  303ms </span>[b] <span style="color: yellow">Finished building all with state </span><span style="color: lightblue">BUILT</span>
+<span style="color: cyan">Built 4 of 5 target(s) in 0.30 seconds</span>
+</pre>
+<p>XXX Need some text here for -db and -dB</p>
+<pre>
+<span style="color: yellow">$ tmake CFLAGS=-g -dbB</span>
+<span style="color: cyan">   14ms </span>[b] <span style="color: yellow">Building all</span>
+<span style="color: cyan">   14ms </span>[b] <span style="color: yellow">test-api.o command has changed</span>
+<span style="color: cyan">   14ms </span>[B] <span style="color: yellow">old command: ...clude -I. -Iobjdir -O2  -c $inputs -o $out...</span>
+<span style="color: cyan">   14ms </span>[B] <span style="color: yellow">new command: ...clude -I. -Iobjdir -g  -c $inputs -o $out...</span>
+<span style="color: cyan">   14ms </span>[b] <span style="color: yellow">test-api.o needs building: out-of-date outputs test-api.o</span>
+<span style="color: cyan">   14ms </span>[b] <span style="color: yellow">api.o command has changed</span>
+<span style="color: cyan">   14ms </span>[B] <span style="color: yellow">old command: ...clude -I. -Iobjdir -O2  -c $inputs -o $out...</span>
+<span style="color: cyan">   14ms </span>[B] <span style="color: yellow">new command: ...clude -I. -Iobjdir -g  -c $inputs -o $out...</span>
+<span style="color: cyan">   14ms </span>[b] <span style="color: yellow">api.o needs building: out-of-date outputs api.o</span>
+<span style="color: cyan">   14ms </span>[b] <span style="color: yellow">libapi.a needs building: changed deps api.o</span>
+<span style="color: cyan">   15ms </span>[b] <span style="color: yellow">test-api needs building: changed deps libapi.a test-api.o</span>
+<span style="color: cyan">   15ms </span>[b] <span style="color: yellow">all is phony, so rebuilding</span>
+    Cc                api.o 
+    Cc                test-api.o 
+    Ar                libapi.a 
+    Link              test-api 
+<span style="color: cyan">  296ms </span>[b] <span style="color: yellow">Finished building all with state </span><span style="color: lightblue">BUILT</span>
+<span style="color: cyan">Built 4 of 5 target(s) in 0.30 seconds</span>
+</pre>
+<h2 id="dynamic-dependencies">Dynamic dependencies</h2>
+<pre><code>d    Dynamic dependencies
+D    Dynamic dependencies (detailed)
+</code></pre>
+<p>XXX Need some text here for -dd</p>
+<pre>
+<span style="color: yellow">$ tmake -dd</span>
+<span style="color: cyan">   13ms </span>[d] <span style="color: yellow">test-api.o dyndep (src) api.h</span>
+<span style="color: cyan">   13ms </span>[d] <span style="color: yellow">api.o dyndep (src) api.h</span>
+    Cc                api.o 
+    Cc                test-api.o 
+    Ar                libapi.a 
+    Link              test-api 
+<span style="color: cyan">Built 4 of 5 target(s) in 0.30 seconds</span>
+</pre>
+<p>XXX Need some text here for -ddD and how assert.h is now considered source rather than external.</p>
+<pre>
+<span style="color: yellow">$ touch assert.h</span>
+<span style="color: yellow">$ tmake -ddD</span>
+<span style="color: cyan">   12ms </span>[D] <span style="color: yellow">test-api.o is </span><span style="color: gray">INIT</span>, needs to scan dyndep inputs: test-api.c
+<span style="color: cyan">   12ms </span>[D] <span style="color: yellow">test-api.o scanning dyndep input: test-api.c </span><span style="color: green">(src)</span> [<span style="color: green">UPTODATE</span>] (cached) ['stdio.h', 'stdlib.h', 'assert.h', 'api.h']
+<span style="color: cyan">   12ms </span>[d] <span style="color: yellow">test-api.o dyndep (src) assert.h</span>
+<span style="color: cyan">   12ms </span>[d] <span style="color: yellow">test-api.o dyndep (src) api.h</span>
+<span style="color: cyan">   12ms </span>[D] <span style="color: yellow">api.o is </span><span style="color: gray">INIT</span>, needs to scan dyndep inputs: api.c
+<span style="color: cyan">   12ms </span>[D] <span style="color: yellow">api.o scanning dyndep input: api.c </span><span style="color: green">(src)</span> [<span style="color: green">UPTODATE</span>] (cached) ['api.h']
+<span style="color: cyan">   12ms </span>[d] <span style="color: yellow">api.o dyndep (src) api.h</span>
+<span style="color: cyan">   12ms </span>[D] <span style="color: yellow">api.o is </span><span style="color: gray">INIT</span>, needs to scan dyndep inputs: api.c api.h
+<span style="color: cyan">   12ms </span>[D] <span style="color: yellow">api.o scanning dyndep input: api.c </span><span style="color: green">(src)</span> [<span style="color: green">UPTODATE</span>] (cached) ['api.h']
+<span style="color: cyan">   12ms </span>[D] <span style="color: yellow">api.o scanning dyndep input: api.h </span><span style="color: green">(src)</span> [<span style="color: green">UPTODATE</span>] (cached) []
+<span style="color: cyan">   12ms </span>[D] <span style="color: yellow">test-api.o is </span><span style="color: cyan">OUTOFDATE</span>, needs to scan dyndep inputs: api.h test-api.c assert.h
+<span style="color: cyan">   12ms </span>[D] <span style="color: yellow">test-api.o scanning dyndep input: api.h </span><span style="color: green">(src)</span> [<span style="color: green">UPTODATE</span>] (cached) []
+<span style="color: cyan">   12ms </span>[D] <span style="color: yellow">test-api.o scanning dyndep input: test-api.c </span><span style="color: green">(src)</span> [<span style="color: green">UPTODATE</span>] (cached) ['stdio.h', 'stdlib.h', 'assert.h', 'api.h']
+<span style="color: cyan">   13ms </span>[D] <span style="color: yellow">test-api.o scanning dyndep input: assert.h </span><span style="color: green">(src)</span> [<span style="color: cyan">OUTOFDATE</span>]
+    Cc                test-api.o 
+    Link              test-api 
+<span style="color: cyan">Built 2 of 5 target(s) in 0.24 seconds</span>
+</pre>
+<h2 id="print-commands-during-parsing">Print commands during parsing</h2>
+<pre><code>p    Print rules while parsing
+</code></pre>
+<p>XXX As <code>tmake</code> parses project.spec and build.spec files ...</p>
+<pre>
+<span style="color: yellow">$ tmake -dp</span>
+<span style="color: cyan">    8ms </span>[p] <span style="color: yellow">rulebase-setup </span>
+<span style="color: cyan">    8ms </span>[p] <span style="color: yellow">rulebase-prolog .</span>
+<span style="color: cyan">    9ms </span>[p] <span style="color: yellow">Lib --publish api api.c</span>
+<span style="color: cyan">   10ms </span>[p] <span style="color: yellow">Publish [--hash, --alias=&lt;lib&gt;api] lib [libapi.a]</span>
+<span style="color: cyan">   10ms </span>[p] <span style="color: yellow">Executable --test test-api test-api.c</span>
+<span style="color: cyan">   10ms </span>[p] <span style="color: yellow">rulebase-epilog .</span>
+</pre>
+<h2 id="print-target-rules-when-building">Print target rules when building</h2>
+<pre><code>r    Display rules when triggered
+</code></pre>
+<pre>
+<span style="color: yellow">$ touch api.h</span>
+<span style="color: yellow">$ tmake -dr --jobs=1</span>
+<span style="color: cyan">   12ms </span>[r] <span style="color: yellow">Rule for test-api.o</span>
+<span style="color: yellow">-- test-api.o --------------------------------------------------</span>
+@build.spec:10
+test-api.o [dyndep]: test-api.c
+local=.
+	 gcc -Iobjdir/publish/include -I. -Iobjdir -O2  -c $inputs -o $outputs
+
+    Cc                test-api.o 
+<span style="color: cyan">   37ms </span>[r] <span style="color: yellow">Rule for api.o</span>
+<span style="color: yellow">-- api.o -------------------------------------------------------</span>
+@build.spec:8
+api.o [dyndep]: api.c
+local=.
+	 gcc -Iobjdir/publish/include -I. -Iobjdir -O2  -c $inputs -o $outputs
+
+    Cc                api.o 
+<span style="color: cyan">   61ms </span>[r] <span style="color: yellow">Rule for libapi.a</span>
+<span style="color: yellow">-- libapi.a ----------------------------------------------------</span>
+@build.spec:8
+libapi.a: api.o
+local=.
+	ar cr $outputs $inputs &amp;&amp; ranlib $outputs
+
+    Ar                libapi.a 
+<span style="color: cyan">  108ms </span>[r] <span style="color: yellow">Rule for test-api</span>
+<span style="color: yellow">-- test-api ----------------------------------------------------</span>
+@build.spec:10
+test-api: test-api.o libapi.a
+local=.
+	gcc   -o $outputs $inputs  
+
+    Link              test-api 
+<span style="color: cyan">Built 4 of 5 target(s) in 0.31 seconds</span>
+</pre>
+
+    </div>
+        
+
+
+
+
+		<div id="subpages">
+	<p><b>Subpages:</b></p>
+	<div class="thumb-subpages">
+										</div>
+							<p>
+			<a href="debug-flags-advanced.html">Advanced debug flags</a>
+							– Using advanced debug flags
+						</p>
+			</div>
+	</div>
+	<div id="search_results">
+		<p>The results of the search are</p>
+	</div>
+	<div id="footer">
+		    
+
+	</div>
+</div>
+
+<div id="toc-column">
+	
+		<div class="edit-button">
+		
+
+	</div>
+		<div id="toc-wrapper">
+		<nav id="toc"></nav>
+	</div>
+</div>
+</div>
+</main>
+
+
+<script src="assets/js/navbar_offset_scroller.js"></script>
+</body>
+</html>

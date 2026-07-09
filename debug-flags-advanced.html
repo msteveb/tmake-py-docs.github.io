@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<base href=".">
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<title>Advanced debug flags</title>
+
+<link rel="stylesheet" href="assets/css/dark-frontend.css" type="text/css" title="dark">
+<link rel="alternate stylesheet" href="assets/css/light-frontend.css" type="text/css" title="light">
+<link rel="stylesheet" href="assets/css/bootstrap-toc.min.css" type="text/css">
+<link rel="stylesheet" href="assets/css/jquery.mCustomScrollbar.css">
+<link rel="stylesheet" href="assets/js/search/enable_search.css" type="text/css">
+
+
+<link rel="stylesheet" href="assets/css/prism-tomorrow.css" type="text/css" title="dark">
+
+<link rel="alternate stylesheet" href="assets/css/prism.css" type="text/css" title="light">
+
+<script src="assets/js/mustache.min.js"></script>
+<script src="assets/js/jquery.js"></script>
+<script src="assets/js/bootstrap.js"></script>
+<script src="assets/js/scrollspy.js"></script>
+<script src="assets/js/typeahead.jquery.min.js"></script>
+<script src="assets/js/search.js"></script>
+<script src="assets/js/compare-versions.js"></script>
+<script src="assets/js/jquery.mCustomScrollbar.concat.min.js"></script>
+<script src="assets/js/bootstrap-toc.min.js"></script>
+<script src="assets/js/jquery.touchSwipe.min.js"></script>
+<script src="assets/js/anchor.min.js"></script>
+<script src="assets/js/tag_filtering.js"></script>
+<script src="assets/js/language_switching.js"></script>
+<script src="assets/js/styleswitcher.js"></script>
+
+<script src="assets/js/lines_around_headings.js"></script>
+
+<script src="assets/js/prism-core.js"></script>
+<script src="assets/js/prism-autoloader.js"></script>
+<script src="assets/js/prism_autoloader_path_override.js"></script>
+<script src="assets/js/trie.js"></script>
+
+
+</head>
+
+<body class="no-script
+">
+
+<script>
+$('body').removeClass('no-script');
+</script>
+
+<nav class="navbar navbar-fixed-top navbar-default" id="topnav">
+	<div class="container-fluid">
+		<div class="navbar-right">
+			<a id="toc-toggle">
+				<span class="glyphicon glyphicon-menu-right"></span>
+				<span class="glyphicon glyphicon-menu-left"></span>
+			</a>
+			<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-wrapper" aria-expanded="false">
+				<span class="sr-only">Toggle navigation</span>
+				<span class="icon-bar"></span>
+				<span class="icon-bar"></span>
+				<span class="icon-bar"></span>
+			</button>
+			<span title="light mode switch" class="glyphicon glyphicon-sunglasses pull-right" id="lightmode-icon"></span>
+			<form class="navbar-form pull-right" id="navbar-search-form">
+                               <div class="form-group has-feedback">
+                                       <input type="text" class="form-control input-sm" name="search" id="sidenav-lookup-field" placeholder="search" disabled>
+				       <span class="glyphicon glyphicon-search form-control-feedback" id="search-mgn-glass"></span>
+                               </div>
+                        </form>
+		</div>
+		<div class="navbar-header">
+			<a id="sidenav-toggle">
+				<span class="glyphicon glyphicon-menu-right"></span>
+				<span class="glyphicon glyphicon-menu-left"></span>
+			</a>
+			<a id="home-link" href="index.html" class="hotdoc-navbar-brand">
+				<img src="assets/images/home.svg" alt="Home">
+			</a>
+		</div>
+		<div class="navbar-collapse collapse" id="navbar-wrapper">
+			<ul class="nav navbar-nav" id="menu">
+							</ul>
+			<div class="hidden-xs hidden-sm navbar-text navbar-center">
+							</div>
+		</div>
+	</div>
+</nav>
+
+<main>
+<div data-extension="core" data-hotdoc-in-toplevel="True" data-hotdoc-project="tmake" data-hotdoc-ref="debug-flags-advanced.html" class="page_container" id="page-wrapper">
+<script src="assets/js/utils.js"></script>
+
+<div class="panel panel-collapse oc-collapsed" id="sidenav" data-hotdoc-role="navigation">
+	<script src="assets/js/full-width.js"></script>
+  <div id="sitenav-wrapper">
+    <iframe src="hotdoc-sitemap.html" id="sitenav-frame"></iframe>
+  </div>
+</div>
+
+<div id="body">
+	<div id="main">
+				    <div id="page-description" data-hotdoc-role="main">
+        <h1 id="advanced-debug-flags">Advanced debug flags</h1>
+<p>Some debug flags are generally only useful for debugging the high level rulebase
+or tmake internals. These flags are documented here for completeness.</p>
+<h2 id="print-parallel-job-debugging">Print (parallel) job debugging</h2>
+<pre><code>j    Parallel (job-based) builds
+</code></pre>
+<pre>
+<span style="color: yellow">$ tmake -dj</span>
+<span style="color: cyan">   13ms </span>[j] <span style="color: yellow">Starting 16 worker threads</span>
+<span style="color: cyan">   17ms </span>[j] <span style="color: yellow">Queued task: build:api.o for target api.o</span>
+<span style="color: cyan">   22ms </span>[j] <span style="color: yellow">Queued task: build:test-api.o for target test-api.o</span>
+    Cc                api.o 
+    Cc                test-api.o 
+<span style="color: cyan">   52ms </span>[j] <span style="color: yellow">Task: build:api.o for target api.o completed with status </span><span style="color: lightblue">BUILT</span>
+<span style="color: cyan">   52ms </span>[j] <span style="color: yellow">Queued task: build:libapi.a for target libapi.a</span>
+    Ar                libapi.a 
+<span style="color: cyan">   56ms </span>[j] <span style="color: yellow">Task: build:test-api.o for target test-api.o completed with status </span><span style="color: lightblue">BUILT</span>
+<span style="color: cyan">  112ms </span>[j] <span style="color: yellow">Task: build:libapi.a for target libapi.a completed with status </span><span style="color: lightblue">BUILT</span>
+<span style="color: cyan">  112ms </span>[j] <span style="color: yellow">Queued task: build:test-api for target test-api</span>
+    Link              test-api 
+<span style="color: cyan">  229ms </span>[j] <span style="color: yellow">Task: build:test-api for target test-api completed with status </span><span style="color: lightblue">BUILT</span>
+<span style="color: cyan">Built 4 of 5 target(s) in 0.33 seconds</span>
+</pre>
+<h2 id="miscellanous-debugging">Miscellanous debugging</h2>
+<pre><code>m    Miscellaneous (locating and parsing of files)
+</code></pre>
+<pre>
+<span style="color: yellow">$ tmake -dm</span>
+<span style="color: purple">    0ms </span>[m] <span style="color: darkgoldenrod">Loading /Users/steveb/.tmakerc</span>
+<span style="color: cyan">    0ms </span>[m] <span style="color: yellow">Project top found at /private/tmp/tmakedocs/debug-flags-advanced/api</span>
+<span style="color: cyan">    0ms </span>[m] <span style="color: yellow">Setting --build=objdir</span>
+<span style="color: cyan">    9ms </span>[m] <span style="color: yellow">=== Loading project.spec ===</span>
+<span style="color: cyan">   10ms </span>[m] <span style="color: yellow">=== Loading build.spec ===</span>
+<span style="color: cyan">   11ms </span>[m] <span style="color: yellow">Registering lib objects for &lt;lib&gt;api: ['publish/lib/libapi.a']</span>
+</pre>
+<h2 id="locating-sources-and-targets">Locating sources and targets</h2>
+<pre><code>l    Locating sources and targets
+</code></pre>
+<pre>
+<span style="color: yellow">$ tmake -dl</span>
+</pre>
+<h2 id="ifconfig-expressions">ifconfig expressions</h2>
+<pre><code>c    Configuration expressions via ifconfig
+</code></pre>
+<pre>
+<span style="color: yellow">$ cat build.spec</span>
+Lib --publish api api.c
+ifconfig TESTING
+Executable --test test-api test-api.c
+</pre>
+<pre>
+<span style="color: yellow">$ tmake -dc</span>
+<span style="color: cyan">   12ms </span>[c] <span style="color: yellow">ifconfig: expression 'TESTING' evaluated to False</span>
+Deleted: objdir/test-api objdir/test-api.o
+</pre>
+<pre>
+<span style="color: yellow">$ tmake TESTING=1 -dc</span>
+<span style="color: cyan">   11ms </span>[c] <span style="color: yellow">ifconfig: expression 'TESTING' evaluated to True</span>
+    Cc                test-api.o 
+    Link              test-api 
+<span style="color: cyan">Built 2 of 5 target(s) in 0.25 seconds</span>
+</pre>
+<h2 id="cache-and-orphan-handling">Cache and orphan handling</h2>
+<pre><code>C    Cache handling
+</code></pre>
+<pre>
+<span style="color: yellow">$ tmake -dC clean all</span>
+<span style="color: cyan">    0ms </span>[C] <span style="color: yellow">Loading cache from objdir/.makecache.json</span>
+<span style="color: cyan">    0ms </span>[C] <span style="color: yellow">Loaded cache with 7 files and 4 targets</span>
+<span style="color: cyan">   10ms </span>[C] <span style="color: yellow">Deleting 2 orphaned output files</span>
+Deleted: objdir/test-api.o objdir/test-api
+    Clean             . 
+Deleted: objdir/api.o objdir/libapi.a
+    Cc                api.o 
+<span style="color: cyan">  141ms </span>[C] <span style="color: yellow">Updating cache for target api.o [</span><span style="color: lightblue">BUILT</span>] using key api.o
+    Ar                libapi.a 
+<span style="color: cyan">  198ms </span>[C] <span style="color: yellow">Updating cache for target libapi.a [</span><span style="color: lightblue">BUILT</span>] using key libapi.a
+<span style="color: cyan">Built 2 of 3 target(s) in 0.30 seconds</span>
+<span style="color: cyan">  298ms </span>[C] <span style="color: yellow">Writing cache to objdir/.makecache.json source file hash updated</span>
+</pre>
+<pre>
+<span style="color: yellow">$ tmake --showcache</span>
+<span style="color: cyan">File hashes</span>
+--------------------------------------------------------------------------------
+                              api.c 2026-07-09 10:06:05.529087 1783555565.5290873
+                              api.h 2026-07-09 10:06:05.529816 1783555565.529816
+                              api.o 2026-07-09 10:06:07.307079 1783555567.3070786
+                           libapi.a 2026-07-09 10:06:07.366496 1783555567.366496
+                           test-api 2026-07-09 10:06:06.957455 1783555566.9574552
+                         test-api.c 2026-07-09 10:06:05.530626 1783555565.5306258
+                         test-api.o 2026-07-09 10:06:06.856764 1783555566.856764
+
+<span style="color: cyan">Commands used to build targets and warnings</span>
+--------------------------------------------------------------------------------
+api.o:
+	gcc -Iobjdir/publish/include -I. -Iobjdir -O2  -c $inputs -o $outputs
+
+libapi.a:
+	ar cr $outputs $inputs &amp;&amp; ranlib $outputs
+
+test-api:
+	gcc   -o $outputs $inputs
+
+test-api.o:
+	gcc -Iobjdir/publish/include -I. -Iobjdir -O2  -c $inputs -o $outputs
+</pre>
+<h2 id="source-file-hashing">Source file hashing</h2>
+<pre><code>h    Hashing
+</code></pre>
+<pre>
+<span style="color: yellow">$ cat project.spec</span>
+UseHashes on
+</pre>
+<pre>
+<span style="color: yellow">$ tmake -dh</span>
+<span style="color: cyan">   10ms </span>[h] <span style="color: yellow">Using hashes for file comparison</span>
+</pre>
+<pre>
+<span style="color: yellow">$ touch api.h</span>
+<span style="color: yellow">$ tmake -dh</span>
+<span style="color: cyan">   10ms </span>[h] <span style="color: yellow">Using hashes for file comparison</span>
+<span style="color: cyan">   14ms </span>[h] <span style="color: yellow">md5sum api.h =&gt; md5:f4f5fac7b6f6e39818036d9fbe05f98d</span>
+<span style="color: cyan">   14ms </span>[h] <span style="color: yellow">updating hash for api.h md5:f4f5fac7b6f6e39818036d9fbe05f98d</span>
+    Cc                api.o 
+<span style="color: cyan">   39ms </span>[h] <span style="color: yellow">md5sum api.o =&gt; md5:88a673660ed82336d2b397a5f545b8c5</span>
+<span style="color: cyan">   39ms </span>[h] <span style="color: yellow">updating hash for api.o md5:88a673660ed82336d2b397a5f545b8c5</span>
+    Ar                libapi.a 
+<span style="color: cyan">   97ms </span>[h] <span style="color: yellow">md5sum libapi.a =&gt; md5:11749c39ab4d80eccae5328a25b6cbe3</span>
+<span style="color: cyan">   97ms </span>[h] <span style="color: yellow">updating hash for libapi.a md5:11749c39ab4d80eccae5328a25b6cbe3</span>
+<span style="color: cyan">Built 2 of 3 target(s) in 0.20 seconds</span>
+</pre>
+<h2 id="timing">Timing</h2>
+<pre><code>T    Timing (add --delta for delta times)
+</code></pre>
+<p>The -dT debug flag is useful for timing both the build system operations
+and the build commands. Normally <code>tmake</code> will include a millisecond timestamp
+on each debug message. With '-dT' a message is printed at significant points
+to help determine the time spent in each. For example as each .spec files is
+parsed.</p>
+<pre>
+<span style="color: yellow">$ tmake --force -dT</span>
+<span style="color: cyan">    5ms </span>[T] <span style="color: yellow">Parsed /Volumes/src/tmake/rulebase.default</span>
+<span style="color: cyan">    5ms </span>[T] <span style="color: yellow">Parsed rulebase</span>
+<span style="color: cyan">    9ms </span>[T] <span style="color: yellow">Initialised rulebase</span>
+<span style="color: cyan">    9ms </span>[T] <span style="color: yellow">Parsed project.spec</span>
+<span style="color: cyan">   11ms </span>[T] <span style="color: yellow">Parsed build.spec</span>
+<span style="color: cyan">   11ms </span>[T] <span style="color: yellow">Parsing phase complete</span>
+    Cc                api.o 
+    Ar                libapi.a 
+<span style="color: cyan">Built 2 of 3 target(s) in 0.20 seconds</span>
+</pre>
+
+    </div>
+        
+
+
+
+
+		
+	</div>
+	<div id="search_results">
+		<p>The results of the search are</p>
+	</div>
+	<div id="footer">
+		    
+
+	</div>
+</div>
+
+<div id="toc-column">
+	
+		<div class="edit-button">
+		
+
+	</div>
+		<div id="toc-wrapper">
+		<nav id="toc"></nav>
+	</div>
+</div>
+</div>
+</main>
+
+
+<script src="assets/js/navbar_offset_scroller.js"></script>
+</body>
+</html>
