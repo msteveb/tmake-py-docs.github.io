@@ -163,7 +163,7 @@ Executable --test test-api test-api.c
     Cc                api.o 
     Ar                libapi.a 
     Link              test-api 
-<span style="color: cyan">Built 5 of 6 target(s) in 0.30 seconds</span>
+<span style="color: cyan">Built 5 of 6 target(s) in 0.31 seconds</span>
 </pre>
 <p>By default, tmake builds the <code>all</code> target of the current directory. Executable and Lib targets are automatically added
 as dependencies of the <code>all</code> target, so libapi.a and test-api are built by default. Unit tests are not run by default, but we can
@@ -219,7 +219,7 @@ Deleted: objdir/publish/include/api.h objdir/api.o objdir/libapi.a objdir/test-a
 <span style="color: cyan">ar cr objdir/libapi.a objdir/api.o &amp;&amp; ranlib objdir/libapi.a</span>
 <span style="color: cyan">gcc   -o objdir/test-api objdir/test-api.o objdir/libapi.a  </span>
 <span style="color: cyan">test-api</span>
-<span style="color: cyan">Built 5 of 6 target(s) in 0.48 seconds</span>
+<span style="color: cyan">Built 5 of 6 target(s) in 0.55 seconds</span>
 </pre>
 <p>Now we can see the commands that were used.  So what if we want to
 do a debug build? We can add some flags to the C compiler with
@@ -243,7 +243,7 @@ rules.</p>
     Cc                api.o 
     Ar                libapi.a 
     Link              test-api 
-<span style="color: cyan">Built 4 of 6 target(s) in 0.30 seconds</span>
+<span style="color: cyan">Built 4 of 6 target(s) in 0.31 seconds</span>
 </pre>
 <p>Now let's dig into the rules that are driving the build.
 We are using the high level build commands from the built-in
@@ -258,7 +258,7 @@ Also links any libraries created with ArchiveLib (via LOCAL_LIBS)
 and libraries specified with UseLibs (via PROJLIBS).
 
 Options:
-    --test          Mark as test executable
+    --test[=name]   Mark as test executable (optional name, defaults to test-&lt;exename&gt;)
     --chdir         Change to exec directory before running
     --nobuild       Don't build, only install
     --publish       Publish to PUBLISH directory
@@ -363,14 +363,14 @@ Executable --test test-api test-api.c
 <p>Now let's build:</p>
 <pre>
 <span style="color: yellow">$ tmake </span>
-Deleted: objdir/test-api objdir/api.o objdir/libapi.a objdir/test-api.o
+Deleted: objdir/test-api.o objdir/api.o objdir/libapi.a objdir/test-api
     Publish           publish/include/api.h 
     Cc                tests/test-api.o 
     Cc                lib/api.o 
     Ar                lib/libapi.a 
     Publish           publish/lib/libapi.a 
     Link              tests/test-api 
-<span style="color: cyan">Built 6 of 6 target(s) in 0.29 seconds</span>
+<span style="color: cyan">Built 6 of 6 target(s) in 0.31 seconds</span>
 </pre>
 <p>And the outputs were created:</p>
 <pre>
@@ -417,7 +417,7 @@ Imagine we are working on test-api.c. Let's <code>cd</code> into the tests direc
     Publish           publish/lib/libapi.a 
     Link              tests/test-api 
     Test              tests/test-test-api 
-<span style="color: cyan">Built 4 of 6 target(s) in 0.50 seconds</span>
+<span style="color: cyan">Built 4 of 6 target(s) in 0.52 seconds</span>
 </pre>
 <p>tmake notices that lib/api.a is required by test-api and lib/api.a depends
 on lib/api.c, so that is automatically recompiled, followed by recreating the library
@@ -430,11 +430,11 @@ why tmake is building each target. If we had done the following and used <code>t
 <span style="color: yellow">$ touch ../lib/api.c</span>
 <span style="color: yellow">$ tmake -dg</span>
     Cc                lib/api.o 
-<span style="color: cyan">   40ms </span>[g] <span style="color: yellow">tests/all --&gt; tests/test-api --&gt; publish/lib/libapi.a --&gt; lib/libapi.a</span>
+<span style="color: cyan">   38ms </span>[g] <span style="color: yellow">tests/all --&gt; tests/test-api --&gt; publish/lib/libapi.a --&gt; lib/libapi.a</span>
     Ar                lib/libapi.a 
-<span style="color: cyan">   87ms </span>[g] <span style="color: yellow">tests/all --&gt; tests/test-api --&gt; publish/lib/libapi.a</span>
+<span style="color: cyan">   88ms </span>[g] <span style="color: yellow">tests/all --&gt; tests/test-api --&gt; publish/lib/libapi.a</span>
     Publish           publish/lib/libapi.a 
-<span style="color: cyan">   90ms </span>[g] <span style="color: yellow">tests/all --&gt; tests/test-api</span>
+<span style="color: cyan">   91ms </span>[g] <span style="color: yellow">tests/all --&gt; tests/test-api</span>
     Link              tests/test-api 
 <span style="color: cyan">Built 4 of 6 target(s) in 0.29 seconds</span>
 </pre>
@@ -450,18 +450,18 @@ this shows each target as it is attempted via the dependency tree.</p>
 <pre>
 <span style="color: yellow">$ touch ../lib/api.c</span>
 <span style="color: yellow">$ tmake -dG</span>
-<span style="color: cyan">   14ms </span>[G] <span style="color: yellow">  tests/all [</span><span style="color: cyan">PHONY</span>]
-<span style="color: cyan">   14ms </span>[G] <span style="color: yellow">    └── tests/test-api [</span><span style="color: cyan">OUTOFDATE</span>]
-<span style="color: cyan">   14ms </span>[G] <span style="color: yellow">        ├── tests/test-api.o [</span><span style="color: green">UPTODATE</span>]
-<span style="color: cyan">   14ms </span>[G] <span style="color: yellow">        │   └── publish/include/api.h [</span><span style="color: green">UPTODATE</span>]
-<span style="color: cyan">   14ms </span>[G] <span style="color: yellow">        └── publish/lib/libapi.a [</span><span style="color: cyan">OUTOFDATE</span>]
-<span style="color: cyan">   14ms </span>[G] <span style="color: yellow">            └── lib/libapi.a [</span><span style="color: cyan">OUTOFDATE</span>]
-<span style="color: cyan">   14ms </span>[G] <span style="color: yellow">                └── lib/api.o [</span><span style="color: cyan">OUTOFDATE</span>]
+<span style="color: cyan">   13ms </span>[G] <span style="color: yellow">  tests/all [</span><span style="color: cyan">PHONY</span>]
+<span style="color: cyan">   13ms </span>[G] <span style="color: yellow">    └── tests/test-api [</span><span style="color: cyan">OUTOFDATE</span>]
+<span style="color: cyan">   13ms </span>[G] <span style="color: yellow">        ├── tests/test-api.o [</span><span style="color: green">UPTODATE</span>]
+<span style="color: cyan">   13ms </span>[G] <span style="color: yellow">        │   └── publish/include/api.h [</span><span style="color: green">UPTODATE</span>]
+<span style="color: cyan">   13ms </span>[G] <span style="color: yellow">        └── publish/lib/libapi.a [</span><span style="color: cyan">OUTOFDATE</span>]
+<span style="color: cyan">   13ms </span>[G] <span style="color: yellow">            └── lib/libapi.a [</span><span style="color: cyan">OUTOFDATE</span>]
+<span style="color: cyan">   13ms </span>[G] <span style="color: yellow">                └── lib/api.o [</span><span style="color: cyan">OUTOFDATE</span>]
     Cc                lib/api.o 
     Ar                lib/libapi.a 
     Publish           publish/lib/libapi.a 
     Link              tests/test-api 
-<span style="color: cyan">Built 4 of 6 target(s) in 0.29 seconds</span>
+<span style="color: cyan">Built 4 of 6 target(s) in 0.28 seconds</span>
 </pre>
 <p>Let's also take a look at a phony target. Targets <code>all</code> and <code>clean</code> are phony targets.
 They are like "actions" that can have dependencies but don't have any corresponding outputs.

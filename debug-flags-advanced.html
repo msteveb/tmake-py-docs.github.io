@@ -115,20 +115,20 @@ or tmake internals. These flags are documented here for completeness.</p>
 </code></pre>
 <pre>
 <span style="color: yellow">$ tmake -dj</span>
-<span style="color: cyan">   13ms </span>[j] <span style="color: yellow">Starting 16 worker threads</span>
-<span style="color: cyan">   17ms </span>[j] <span style="color: yellow">Queued task: build:api.o for target api.o</span>
-<span style="color: cyan">   22ms </span>[j] <span style="color: yellow">Queued task: build:test-api.o for target test-api.o</span>
+<span style="color: cyan">   12ms </span>[j] <span style="color: yellow">Starting 16 worker threads</span>
+<span style="color: cyan">   15ms </span>[j] <span style="color: yellow">Queued task: build:api.o for target api.o</span>
+<span style="color: cyan">   15ms </span>[j] <span style="color: yellow">Queued task: build:test-api.o for target test-api.o</span>
     Cc                api.o 
     Cc                test-api.o 
-<span style="color: cyan">   52ms </span>[j] <span style="color: yellow">Task: build:api.o for target api.o completed with status </span><span style="color: lightblue">BUILT</span>
-<span style="color: cyan">   52ms </span>[j] <span style="color: yellow">Queued task: build:libapi.a for target libapi.a</span>
+<span style="color: cyan">   50ms </span>[j] <span style="color: yellow">Task: build:test-api.o for target test-api.o completed with status </span><span style="color: lightblue">BUILT</span>
+<span style="color: cyan">   50ms </span>[j] <span style="color: yellow">Task: build:api.o for target api.o completed with status </span><span style="color: lightblue">BUILT</span>
+<span style="color: cyan">   50ms </span>[j] <span style="color: yellow">Queued task: build:libapi.a for target libapi.a</span>
     Ar                libapi.a 
-<span style="color: cyan">   56ms </span>[j] <span style="color: yellow">Task: build:test-api.o for target test-api.o completed with status </span><span style="color: lightblue">BUILT</span>
-<span style="color: cyan">  112ms </span>[j] <span style="color: yellow">Task: build:libapi.a for target libapi.a completed with status </span><span style="color: lightblue">BUILT</span>
-<span style="color: cyan">  112ms </span>[j] <span style="color: yellow">Queued task: build:test-api for target test-api</span>
+<span style="color: cyan">  114ms </span>[j] <span style="color: yellow">Task: build:libapi.a for target libapi.a completed with status </span><span style="color: lightblue">BUILT</span>
+<span style="color: cyan">  114ms </span>[j] <span style="color: yellow">Queued task: build:test-api for target test-api</span>
     Link              test-api 
-<span style="color: cyan">  229ms </span>[j] <span style="color: yellow">Task: build:test-api for target test-api completed with status </span><span style="color: lightblue">BUILT</span>
-<span style="color: cyan">Built 4 of 5 target(s) in 0.33 seconds</span>
+<span style="color: cyan">  220ms </span>[j] <span style="color: yellow">Task: build:test-api for target test-api completed with status </span><span style="color: lightblue">BUILT</span>
+<span style="color: cyan">Built 4 of 5 target(s) in 0.32 seconds</span>
 </pre>
 <h2 id="miscellanous-debugging">Miscellanous debugging</h2>
 <pre><code>m    Miscellaneous (locating and parsing of files)
@@ -138,9 +138,9 @@ or tmake internals. These flags are documented here for completeness.</p>
 <span style="color: purple">    0ms </span>[m] <span style="color: darkgoldenrod">Loading /Users/steveb/.tmakerc</span>
 <span style="color: cyan">    0ms </span>[m] <span style="color: yellow">Project top found at /private/tmp/tmakedocs/debug-flags-advanced/api</span>
 <span style="color: cyan">    0ms </span>[m] <span style="color: yellow">Setting --build=objdir</span>
-<span style="color: cyan">    9ms </span>[m] <span style="color: yellow">=== Loading project.spec ===</span>
-<span style="color: cyan">   10ms </span>[m] <span style="color: yellow">=== Loading build.spec ===</span>
-<span style="color: cyan">   11ms </span>[m] <span style="color: yellow">Registering lib objects for &lt;lib&gt;api: ['publish/lib/libapi.a']</span>
+<span style="color: cyan">   12ms </span>[m] <span style="color: yellow">=== Loading project.spec ===</span>
+<span style="color: cyan">   12ms </span>[m] <span style="color: yellow">=== Loading build.spec ===</span>
+<span style="color: cyan">   14ms </span>[m] <span style="color: yellow">Registering lib objects for &lt;lib&gt;api: ['publish/lib/libapi.a']</span>
 </pre>
 <h2 id="locating-sources-and-targets">Locating sources and targets</h2>
 <pre><code>l    Locating sources and targets
@@ -159,12 +159,12 @@ Executable --test test-api test-api.c
 </pre>
 <pre>
 <span style="color: yellow">$ tmake -dc</span>
-<span style="color: cyan">   12ms </span>[c] <span style="color: yellow">ifconfig: expression 'TESTING' evaluated to False</span>
-Deleted: objdir/test-api objdir/test-api.o
+<span style="color: cyan">   14ms </span>[c] <span style="color: yellow">ifconfig: expression 'TESTING' evaluated to False</span>
+Deleted: objdir/test-api.o objdir/test-api
 </pre>
 <pre>
 <span style="color: yellow">$ tmake TESTING=1 -dc</span>
-<span style="color: cyan">   11ms </span>[c] <span style="color: yellow">ifconfig: expression 'TESTING' evaluated to True</span>
+<span style="color: cyan">   10ms </span>[c] <span style="color: yellow">ifconfig: expression 'TESTING' evaluated to True</span>
     Cc                test-api.o 
     Link              test-api 
 <span style="color: cyan">Built 2 of 5 target(s) in 0.25 seconds</span>
@@ -177,7 +177,7 @@ Deleted: objdir/test-api objdir/test-api.o
 <span style="color: cyan">    0ms </span>[C] <span style="color: yellow">Loading cache from objdir/.makecache.json</span>
 <span style="color: cyan">    0ms </span>[C] <span style="color: yellow">Loaded cache with 7 files and 4 targets</span>
 <span style="color: cyan">   10ms </span>[C] <span style="color: yellow">Deleting 2 orphaned output files</span>
-Deleted: objdir/test-api.o objdir/test-api
+Deleted: objdir/test-api objdir/test-api.o
     Clean             . 
 Deleted: objdir/api.o objdir/libapi.a
     Cc                api.o 
@@ -185,19 +185,19 @@ Deleted: objdir/api.o objdir/libapi.a
     Ar                libapi.a 
 <span style="color: cyan">  198ms </span>[C] <span style="color: yellow">Updating cache for target libapi.a [</span><span style="color: lightblue">BUILT</span>] using key libapi.a
 <span style="color: cyan">Built 2 of 3 target(s) in 0.30 seconds</span>
-<span style="color: cyan">  298ms </span>[C] <span style="color: yellow">Writing cache to objdir/.makecache.json source file hash updated</span>
+<span style="color: cyan">  299ms </span>[C] <span style="color: yellow">Writing cache to objdir/.makecache.json source file hash updated</span>
 </pre>
 <pre>
 <span style="color: yellow">$ tmake --showcache</span>
 <span style="color: cyan">File hashes</span>
 --------------------------------------------------------------------------------
-                              api.c 2026-07-09 10:06:05.529087 1783555565.5290873
-                              api.h 2026-07-09 10:06:05.529816 1783555565.529816
-                              api.o 2026-07-09 10:06:07.307079 1783555567.3070786
-                           libapi.a 2026-07-09 10:06:07.366496 1783555567.366496
-                           test-api 2026-07-09 10:06:06.957455 1783555566.9574552
-                         test-api.c 2026-07-09 10:06:05.530626 1783555565.5306258
-                         test-api.o 2026-07-09 10:06:06.856764 1783555566.856764
+                              api.c 2026-07-09 14:33:29.336007 1783571609.336007
+                              api.h 2026-07-09 14:33:29.336760 1783571609.3367596
+                              api.o 2026-07-09 14:33:31.137755 1783571611.1377552
+                           libapi.a 2026-07-09 14:33:31.195816 1783571611.1958156
+                           test-api 2026-07-09 14:33:30.786774 1783571610.786774
+                         test-api.c 2026-07-09 14:33:29.337637 1783571609.337637
+                         test-api.o 2026-07-09 14:33:30.679013 1783571610.6790133
 
 <span style="color: cyan">Commands used to build targets and warnings</span>
 --------------------------------------------------------------------------------
@@ -222,7 +222,7 @@ UseHashes on
 </pre>
 <pre>
 <span style="color: yellow">$ tmake -dh</span>
-<span style="color: cyan">   10ms </span>[h] <span style="color: yellow">Using hashes for file comparison</span>
+<span style="color: cyan">    9ms </span>[h] <span style="color: yellow">Using hashes for file comparison</span>
 </pre>
 <pre>
 <span style="color: yellow">$ touch api.h</span>
@@ -232,10 +232,10 @@ UseHashes on
 <span style="color: cyan">   14ms </span>[h] <span style="color: yellow">updating hash for api.h md5:f4f5fac7b6f6e39818036d9fbe05f98d</span>
     Cc                api.o 
 <span style="color: cyan">   39ms </span>[h] <span style="color: yellow">md5sum api.o =&gt; md5:88a673660ed82336d2b397a5f545b8c5</span>
-<span style="color: cyan">   39ms </span>[h] <span style="color: yellow">updating hash for api.o md5:88a673660ed82336d2b397a5f545b8c5</span>
+<span style="color: cyan">   40ms </span>[h] <span style="color: yellow">updating hash for api.o md5:88a673660ed82336d2b397a5f545b8c5</span>
     Ar                libapi.a 
-<span style="color: cyan">   97ms </span>[h] <span style="color: yellow">md5sum libapi.a =&gt; md5:11749c39ab4d80eccae5328a25b6cbe3</span>
-<span style="color: cyan">   97ms </span>[h] <span style="color: yellow">updating hash for libapi.a md5:11749c39ab4d80eccae5328a25b6cbe3</span>
+<span style="color: cyan">   98ms </span>[h] <span style="color: yellow">md5sum libapi.a =&gt; md5:2300be67596baa3004e0357c2279183a</span>
+<span style="color: cyan">   98ms </span>[h] <span style="color: yellow">updating hash for libapi.a md5:2300be67596baa3004e0357c2279183a</span>
 <span style="color: cyan">Built 2 of 3 target(s) in 0.20 seconds</span>
 </pre>
 <h2 id="timing">Timing</h2>
@@ -252,8 +252,8 @@ parsed.</p>
 <span style="color: cyan">    5ms </span>[T] <span style="color: yellow">Parsed rulebase</span>
 <span style="color: cyan">    9ms </span>[T] <span style="color: yellow">Initialised rulebase</span>
 <span style="color: cyan">    9ms </span>[T] <span style="color: yellow">Parsed project.spec</span>
-<span style="color: cyan">   11ms </span>[T] <span style="color: yellow">Parsed build.spec</span>
-<span style="color: cyan">   11ms </span>[T] <span style="color: yellow">Parsing phase complete</span>
+<span style="color: cyan">   10ms </span>[T] <span style="color: yellow">Parsed build.spec</span>
+<span style="color: cyan">   10ms </span>[T] <span style="color: yellow">Parsing phase complete</span>
     Cc                api.o 
     Ar                libapi.a 
 <span style="color: cyan">Built 2 of 3 target(s) in 0.20 seconds</span>

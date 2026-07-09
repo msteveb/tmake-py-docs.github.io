@@ -151,7 +151,7 @@ of the generated config.h. First build with the default value of VAR2=2</p>
     Template          config.h 
     Cc                test-config.o 
     Link              test-config 
-<span style="color: cyan">Built 3 of 3 target(s) in 0.28 seconds</span>
+<span style="color: cyan">Built 3 of 3 target(s) in 0.26 seconds</span>
 </pre>
 <p>Now build again, this time with VAR2=3</p>
 <pre>
@@ -201,16 +201,16 @@ changed from a timestamp to a hash:</p>
 Because the hash is the same, and targets that depend on config.h are not rerun.</p>
 <pre>
 <span style="color: yellow">$ tmake VAR2=5 -dnh</span>
-<span style="color: cyan">   12ms </span>[n] <span style="color: yellow">test-config.c is not a target, but exists</span>
-<span style="color: cyan">   13ms </span>[n] <span style="color: yellow">test-config.o commands are unchanged</span>
-<span style="color: cyan">   13ms </span>[n] <span style="color: yellow">config.h.in is not a target, but exists</span>
-<span style="color: cyan">   13ms </span>[n] <span style="color: yellow">test-config commands are unchanged</span>
+<span style="color: cyan">   15ms </span>[n] <span style="color: yellow">test-config.c is not a target, but exists</span>
+<span style="color: cyan">   15ms </span>[n] <span style="color: yellow">test-config.o commands are unchanged</span>
+<span style="color: cyan">   16ms </span>[n] <span style="color: yellow">config.h.in is not a target, but exists</span>
+<span style="color: cyan">   16ms </span>[n] <span style="color: yellow">test-config commands are unchanged</span>
     Template          config.h 
-<span style="color: cyan">   14ms </span>[h] <span style="color: yellow">updating hash for config.h 1783555566.9737475</span>
+<span style="color: cyan">   17ms </span>[h] <span style="color: yellow">updating hash for config.h 1783571610.7907615</span>
     Cc                test-config.o 
-<span style="color: cyan">   40ms </span>[h] <span style="color: yellow">updating hash for test-config.o 1783555566.9960032</span>
+<span style="color: cyan">   43ms </span>[h] <span style="color: yellow">updating hash for test-config.o 1783571610.812853</span>
     Link              test-config 
-<span style="color: cyan">  147ms </span>[h] <span style="color: yellow">updating hash for test-config 1783555567.1016169</span>
+<span style="color: cyan">  143ms </span>[h] <span style="color: yellow">updating hash for test-config 1783571610.9120216</span>
 <span style="color: cyan">Built 3 of 3 target(s) in 0.25 seconds</span>
 </pre>
 <p>The use of target hashing can be particularly beneficial for generated header files
