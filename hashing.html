@@ -151,7 +151,7 @@ of the generated config.h. First build with the default value of VAR2=2</p>
     Template          config.h 
     Cc                test-config.o 
     Link              test-config 
-<span style="color: cyan">Built 3 of 3 target(s) in 0.26 seconds</span>
+<span style="color: cyan">Built 3 of 3 target(s) in 0.23 seconds</span>
 </pre>
 <p>Now build again, this time with VAR2=3</p>
 <pre>
@@ -159,7 +159,7 @@ of the generated config.h. First build with the default value of VAR2=2</p>
     Template          config.h 
     Cc                test-config.o 
     Link              test-config 
-<span style="color: cyan">Built 3 of 3 target(s) in 0.26 seconds</span>
+<span style="color: cyan">Built 3 of 3 target(s) in 0.23 seconds</span>
 </pre>
 <p>Notice that even though config.h didn't change test-config.o was
 rebuilt.  This is true even if hashing is used. So now adding <code>-hash</code>
@@ -184,7 +184,7 @@ Executable --test test-config test-config.c
 <span style="color: yellow">$ tmake --find=config.h</span>
 <span style="color: yellow">-- config.h ----------------------------------------------------</span>
 @build.spec:8, build.spec:9
-config.h: config.h.in
+config.h [hash]: config.h.in
 local=.
 	apply-template $inputs $outputs VAR1 VAR2
 </pre>
@@ -195,23 +195,16 @@ changed from a timestamp to a hash:</p>
     Template          config.h 
     Cc                test-config.o 
     Link              test-config 
-<span style="color: cyan">Built 3 of 3 target(s) in 0.26 seconds</span>
+<span style="color: cyan">Built 3 of 3 target(s) in 0.22 seconds</span>
 </pre>
 <p>However subsequent builds only cause the template to be regenerated.
 Because the hash is the same, and targets that depend on config.h are not rerun.</p>
 <pre>
-<span style="color: yellow">$ tmake VAR2=5 -dnh</span>
-<span style="color: cyan">   15ms </span>[n] <span style="color: yellow">test-config.c is not a target, but exists</span>
-<span style="color: cyan">   15ms </span>[n] <span style="color: yellow">test-config.o commands are unchanged</span>
-<span style="color: cyan">   16ms </span>[n] <span style="color: yellow">config.h.in is not a target, but exists</span>
-<span style="color: cyan">   16ms </span>[n] <span style="color: yellow">test-config commands are unchanged</span>
+<span style="color: yellow">$ tmake -dnh VAR2=5</span>
     Template          config.h 
-<span style="color: cyan">   17ms </span>[h] <span style="color: yellow">updating hash for config.h 1783571610.7907615</span>
-    Cc                test-config.o 
-<span style="color: cyan">   43ms </span>[h] <span style="color: yellow">updating hash for test-config.o 1783571610.812853</span>
-    Link              test-config 
-<span style="color: cyan">  143ms </span>[h] <span style="color: yellow">updating hash for test-config 1783571610.9120216</span>
-<span style="color: cyan">Built 3 of 3 target(s) in 0.25 seconds</span>
+<span style="color: cyan">   15ms </span>[n] <span style="color: yellow">test-config commands are unchanged</span>
+<span style="color: cyan">   15ms </span>[n] <span style="color: yellow">test-config deps are unchanged, not building</span>
+<span style="color: cyan">Built 1 of 3 target(s) in 0.12 seconds</span>
 </pre>
 <p>The use of target hashing can be particularly beneficial for generated header files
 that are included by many source files that may be regenerated often. For example

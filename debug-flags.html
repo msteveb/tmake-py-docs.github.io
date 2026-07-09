@@ -156,7 +156,7 @@ led to that target being built. First a normal build.</p>
     Cc                test-api.o 
     Ar                libapi.a 
     Link              test-api 
-<span style="color: cyan">Built 4 of 5 target(s) in 0.31 seconds</span>
+<span style="color: cyan">Built 4 of 5 target(s) in 0.32 seconds</span>
 </pre>
 <p>Now modify one file and explore the causation chain.</p>
 <pre>
@@ -164,11 +164,11 @@ led to that target being built. First a normal build.</p>
 <span style="color: yellow">$ tmake -dg</span>
     Cc                test-api.o 
     Cc                api.o 
-<span style="color: cyan">   44ms </span>[g] <span style="color: yellow">all --&gt; libapi.a</span>
+<span style="color: cyan">   46ms </span>[g] <span style="color: yellow">all --&gt; libapi.a</span>
     Ar                libapi.a 
-<span style="color: cyan">  102ms </span>[g] <span style="color: yellow">all --&gt; test-api</span>
+<span style="color: cyan">  100ms </span>[g] <span style="color: yellow">all --&gt; test-api</span>
     Link              test-api 
-<span style="color: cyan">Built 4 of 5 target(s) in 0.32 seconds</span>
+<span style="color: cyan">Built 4 of 5 target(s) in 0.31 seconds</span>
 </pre>
 <p>We see that both api.o and test-apio depend on api.h (through dynamic dependency scanning)
 and these dependencies cause api.o and test-api.o to be rebuilt. Next we see that libapi.a
@@ -181,9 +181,9 @@ given.</p>
 <span style="color: yellow">$ touch api.h</span>
 <span style="color: yellow">$ tmake -dg libapi.a</span>
     Cc                api.o 
-<span style="color: cyan">   38ms </span>[g] <span style="color: yellow">libapi.a</span>
+<span style="color: cyan">   39ms </span>[g] <span style="color: yellow">libapi.a</span>
     Ar                libapi.a 
-<span style="color: cyan">Built 2 of 5 target(s) in 0.19 seconds</span>
+<span style="color: cyan">Built 2 of 5 target(s) in 0.20 seconds</span>
 </pre>
 <h2 id="build-goals">Build goals</h2>
 <pre><code>G    List goals (targets) as they are attempted
@@ -204,7 +204,7 @@ just the targets that need to be built.</p>
     Cc                api.o 
     Ar                libapi.a 
     Link              test-api 
-<span style="color: cyan">Built 4 of 5 target(s) in 0.30 seconds</span>
+<span style="color: cyan">Built 4 of 5 target(s) in 0.31 seconds</span>
 </pre>
 <h2 id="reasons-built">Reasons built</h2>
 <pre><code>b    Reasons for targets BUILT
@@ -214,40 +214,40 @@ B    Reasons for targets BUILT - changed commands or targets
 <pre>
 <span style="color: yellow">$ touch api.h</span>
 <span style="color: yellow">$ tmake -db</span>
-<span style="color: cyan">   11ms </span>[b] <span style="color: yellow">Building all</span>
-<span style="color: cyan">   12ms </span>[b] <span style="color: yellow">api.o needs building: changed deps api.h</span>
-<span style="color: cyan">   12ms </span>[b] <span style="color: yellow">libapi.a needs building: changed deps api.o</span>
-<span style="color: cyan">   12ms </span>[b] <span style="color: yellow">test-api.o needs building: changed deps api.h</span>
-<span style="color: cyan">   12ms </span>[b] <span style="color: yellow">test-api needs building: changed deps libapi.a test-api.o</span>
-<span style="color: cyan">   12ms </span>[b] <span style="color: yellow">all is phony, so rebuilding</span>
+<span style="color: cyan">   14ms </span>[b] <span style="color: yellow">Building all</span>
+<span style="color: cyan">   15ms </span>[b] <span style="color: yellow">test-api.o needs building: changed deps api.h</span>
+<span style="color: cyan">   15ms </span>[b] <span style="color: yellow">api.o needs building: changed deps api.h</span>
+<span style="color: cyan">   15ms </span>[b] <span style="color: yellow">libapi.a needs building: changed deps api.o</span>
+<span style="color: cyan">   15ms </span>[b] <span style="color: yellow">test-api needs building: changed deps libapi.a test-api.o</span>
+<span style="color: cyan">   15ms </span>[b] <span style="color: yellow">all is phony, so rebuilding</span>
     Cc                test-api.o 
     Cc                api.o 
     Ar                libapi.a 
     Link              test-api 
-<span style="color: cyan">  283ms </span>[b] <span style="color: yellow">Finished building all with state </span><span style="color: lightblue">BUILT</span>
-<span style="color: cyan">Built 4 of 5 target(s) in 0.28 seconds</span>
+<span style="color: cyan">  296ms </span>[b] <span style="color: yellow">Finished building all with state </span><span style="color: lightblue">BUILT</span>
+<span style="color: cyan">Built 4 of 5 target(s) in 0.30 seconds</span>
 </pre>
 <p>XXX Need some text here for -db and -dB</p>
 <pre>
 <span style="color: yellow">$ tmake CFLAGS=-g -dbB</span>
-<span style="color: cyan">   10ms </span>[b] <span style="color: yellow">Building all</span>
-<span style="color: cyan">   11ms </span>[b] <span style="color: yellow">api.o command has changed</span>
-<span style="color: cyan">   11ms </span>[B] <span style="color: yellow">old command: ...clude -I. -Iobjdir -O2  -c $inputs -o $out...</span>
-<span style="color: cyan">   11ms </span>[B] <span style="color: yellow">new command: ...clude -I. -Iobjdir -g  -c $inputs -o $out...</span>
-<span style="color: cyan">   11ms </span>[b] <span style="color: yellow">api.o needs building: out-of-date outputs api.o</span>
-<span style="color: cyan">   11ms </span>[b] <span style="color: yellow">test-api.o command has changed</span>
-<span style="color: cyan">   11ms </span>[B] <span style="color: yellow">old command: ...clude -I. -Iobjdir -O2  -c $inputs -o $out...</span>
-<span style="color: cyan">   11ms </span>[B] <span style="color: yellow">new command: ...clude -I. -Iobjdir -g  -c $inputs -o $out...</span>
-<span style="color: cyan">   11ms </span>[b] <span style="color: yellow">test-api.o needs building: out-of-date outputs test-api.o</span>
-<span style="color: cyan">   11ms </span>[b] <span style="color: yellow">libapi.a needs building: changed deps api.o</span>
-<span style="color: cyan">   11ms </span>[b] <span style="color: yellow">test-api needs building: changed deps libapi.a test-api.o</span>
-<span style="color: cyan">   11ms </span>[b] <span style="color: yellow">all is phony, so rebuilding</span>
-    Cc                test-api.o 
+<span style="color: cyan">   15ms </span>[b] <span style="color: yellow">Building all</span>
+<span style="color: cyan">   15ms </span>[b] <span style="color: yellow">test-api.o command has changed</span>
+<span style="color: cyan">   15ms </span>[B] <span style="color: yellow">old command: ...clude -I. -Iobjdir -O2  -c $inputs -o $out...</span>
+<span style="color: cyan">   15ms </span>[B] <span style="color: yellow">new command: ...clude -I. -Iobjdir -g  -c $inputs -o $out...</span>
+<span style="color: cyan">   15ms </span>[b] <span style="color: yellow">test-api.o needs building: out-of-date outputs test-api.o</span>
+<span style="color: cyan">   16ms </span>[b] <span style="color: yellow">api.o command has changed</span>
+<span style="color: cyan">   16ms </span>[B] <span style="color: yellow">old command: ...clude -I. -Iobjdir -O2  -c $inputs -o $out...</span>
+<span style="color: cyan">   16ms </span>[B] <span style="color: yellow">new command: ...clude -I. -Iobjdir -g  -c $inputs -o $out...</span>
+<span style="color: cyan">   16ms </span>[b] <span style="color: yellow">api.o needs building: out-of-date outputs api.o</span>
+<span style="color: cyan">   16ms </span>[b] <span style="color: yellow">libapi.a needs building: changed deps api.o</span>
+<span style="color: cyan">   16ms </span>[b] <span style="color: yellow">test-api needs building: changed deps libapi.a test-api.o</span>
+<span style="color: cyan">   16ms </span>[b] <span style="color: yellow">all is phony, so rebuilding</span>
     Cc                api.o 
+    Cc                test-api.o 
     Ar                libapi.a 
     Link              test-api 
-<span style="color: cyan">  300ms </span>[b] <span style="color: yellow">Finished building all with state </span><span style="color: lightblue">BUILT</span>
-<span style="color: cyan">Built 4 of 5 target(s) in 0.30 seconds</span>
+<span style="color: cyan">  311ms </span>[b] <span style="color: yellow">Finished building all with state </span><span style="color: lightblue">BUILT</span>
+<span style="color: cyan">Built 4 of 5 target(s) in 0.31 seconds</span>
 </pre>
 <h2 id="dynamic-dependencies">Dynamic dependencies</h2>
 <pre><code>d    Dynamic dependencies
@@ -256,32 +256,32 @@ D    Dynamic dependencies (detailed)
 <p>XXX Need some text here for -dd</p>
 <pre>
 <span style="color: yellow">$ tmake -dd</span>
-<span style="color: cyan">   15ms </span>[d] <span style="color: yellow">test-api.o dyndep (src) api.h</span>
-<span style="color: cyan">   16ms </span>[d] <span style="color: yellow">api.o dyndep (src) api.h</span>
+<span style="color: cyan">   13ms </span>[d] <span style="color: yellow">test-api.o dyndep (src) api.h</span>
+<span style="color: cyan">   13ms </span>[d] <span style="color: yellow">api.o dyndep (src) api.h</span>
     Cc                api.o 
     Cc                test-api.o 
     Ar                libapi.a 
     Link              test-api 
-<span style="color: cyan">Built 4 of 5 target(s) in 0.30 seconds</span>
+<span style="color: cyan">Built 4 of 5 target(s) in 0.29 seconds</span>
 </pre>
 <p>XXX Need some text here for -ddD and how assert.h is now considered source rather than external.</p>
 <pre>
 <span style="color: yellow">$ touch assert.h</span>
 <span style="color: yellow">$ tmake -ddD</span>
-<span style="color: cyan">   13ms </span>[D] <span style="color: yellow">test-api.o is </span><span style="color: gray">INIT</span>, needs to scan dyndep inputs: test-api.c
-<span style="color: cyan">   13ms </span>[D] <span style="color: yellow">test-api.o scanning dyndep input: test-api.c </span><span style="color: green">(src)</span> [<span style="color: green">UPTODATE</span>] (cached) ['stdio.h', 'stdlib.h', 'assert.h', 'api.h']
-<span style="color: cyan">   13ms </span>[d] <span style="color: yellow">test-api.o dyndep (src) assert.h</span>
-<span style="color: cyan">   13ms </span>[d] <span style="color: yellow">test-api.o dyndep (src) api.h</span>
-<span style="color: cyan">   13ms </span>[D] <span style="color: yellow">api.o is </span><span style="color: gray">INIT</span>, needs to scan dyndep inputs: api.c
-<span style="color: cyan">   13ms </span>[D] <span style="color: yellow">api.o scanning dyndep input: api.c </span><span style="color: green">(src)</span> [<span style="color: green">UPTODATE</span>] (cached) ['api.h']
-<span style="color: cyan">   13ms </span>[d] <span style="color: yellow">api.o dyndep (src) api.h</span>
-<span style="color: cyan">   13ms </span>[D] <span style="color: yellow">api.o is </span><span style="color: gray">INIT</span>, needs to scan dyndep inputs: api.c api.h
-<span style="color: cyan">   13ms </span>[D] <span style="color: yellow">api.o scanning dyndep input: api.c </span><span style="color: green">(src)</span> [<span style="color: green">UPTODATE</span>] (cached) ['api.h']
-<span style="color: cyan">   13ms </span>[D] <span style="color: yellow">api.o scanning dyndep input: api.h </span><span style="color: green">(src)</span> [<span style="color: green">UPTODATE</span>] (cached) []
-<span style="color: cyan">   14ms </span>[D] <span style="color: yellow">test-api.o is </span><span style="color: cyan">OUTOFDATE</span>, needs to scan dyndep inputs: api.h assert.h test-api.c
-<span style="color: cyan">   14ms </span>[D] <span style="color: yellow">test-api.o scanning dyndep input: api.h </span><span style="color: green">(src)</span> [<span style="color: green">UPTODATE</span>] (cached) []
-<span style="color: cyan">   14ms </span>[D] <span style="color: yellow">test-api.o scanning dyndep input: assert.h </span><span style="color: green">(src)</span> [<span style="color: cyan">OUTOFDATE</span>]
-<span style="color: cyan">   14ms </span>[D] <span style="color: yellow">test-api.o scanning dyndep input: test-api.c </span><span style="color: green">(src)</span> [<span style="color: green">UPTODATE</span>] (cached) ['stdio.h', 'stdlib.h', 'assert.h', 'api.h']
+<span style="color: cyan">   14ms </span>[D] <span style="color: yellow">test-api.o is </span><span style="color: gray">INIT</span>, needs to scan dyndep inputs: test-api.c
+<span style="color: cyan">   15ms </span>[D] <span style="color: yellow">test-api.o scanning dyndep input: test-api.c </span><span style="color: green">(src)</span> [<span style="color: green">UPTODATE</span>] (cached) ['stdio.h', 'stdlib.h', 'assert.h', 'api.h']
+<span style="color: cyan">   15ms </span>[d] <span style="color: yellow">test-api.o dyndep (src) assert.h</span>
+<span style="color: cyan">   15ms </span>[d] <span style="color: yellow">test-api.o dyndep (src) api.h</span>
+<span style="color: cyan">   15ms </span>[D] <span style="color: yellow">api.o is </span><span style="color: gray">INIT</span>, needs to scan dyndep inputs: api.c
+<span style="color: cyan">   15ms </span>[D] <span style="color: yellow">api.o scanning dyndep input: api.c </span><span style="color: green">(src)</span> [<span style="color: green">UPTODATE</span>] (cached) ['api.h']
+<span style="color: cyan">   15ms </span>[d] <span style="color: yellow">api.o dyndep (src) api.h</span>
+<span style="color: cyan">   15ms </span>[D] <span style="color: yellow">api.o is </span><span style="color: gray">INIT</span>, needs to scan dyndep inputs: api.h api.c
+<span style="color: cyan">   15ms </span>[D] <span style="color: yellow">api.o scanning dyndep input: api.h </span><span style="color: green">(src)</span> [<span style="color: green">UPTODATE</span>] (cached) []
+<span style="color: cyan">   15ms </span>[D] <span style="color: yellow">api.o scanning dyndep input: api.c </span><span style="color: green">(src)</span> [<span style="color: green">UPTODATE</span>] (cached) ['api.h']
+<span style="color: cyan">   15ms </span>[D] <span style="color: yellow">test-api.o is </span><span style="color: cyan">OUTOFDATE</span>, needs to scan dyndep inputs: test-api.c api.h assert.h
+<span style="color: cyan">   15ms </span>[D] <span style="color: yellow">test-api.o scanning dyndep input: test-api.c </span><span style="color: green">(src)</span> [<span style="color: green">UPTODATE</span>] (cached) ['stdio.h', 'stdlib.h', 'assert.h', 'api.h']
+<span style="color: cyan">   16ms </span>[D] <span style="color: yellow">test-api.o scanning dyndep input: api.h </span><span style="color: green">(src)</span> [<span style="color: green">UPTODATE</span>] (cached) []
+<span style="color: cyan">   16ms </span>[D] <span style="color: yellow">test-api.o scanning dyndep input: assert.h </span><span style="color: green">(src)</span> [<span style="color: cyan">OUTOFDATE</span>]
     Cc                test-api.o 
     Link              test-api 
 <span style="color: cyan">Built 2 of 5 target(s) in 0.25 seconds</span>
@@ -292,12 +292,12 @@ D    Dynamic dependencies (detailed)
 <p>XXX As <code>tmake</code> parses project.spec and build.spec files ...</p>
 <pre>
 <span style="color: yellow">$ tmake -dp</span>
-<span style="color: cyan">   13ms </span>[p] <span style="color: yellow">rulebase-setup </span>
-<span style="color: cyan">   13ms </span>[p] <span style="color: yellow">rulebase-prolog .</span>
-<span style="color: cyan">   14ms </span>[p] <span style="color: yellow">Lib --publish api api.c</span>
-<span style="color: cyan">   14ms </span>[p] <span style="color: yellow">Publish [--hash, --alias=&lt;lib&gt;api] lib [libapi.a]</span>
-<span style="color: cyan">   14ms </span>[p] <span style="color: yellow">Executable --test test-api test-api.c</span>
-<span style="color: cyan">   14ms </span>[p] <span style="color: yellow">rulebase-epilog .</span>
+<span style="color: cyan">    8ms </span>[p] <span style="color: yellow">rulebase-setup </span>
+<span style="color: cyan">    8ms </span>[p] <span style="color: yellow">rulebase-prolog .</span>
+<span style="color: cyan">    9ms </span>[p] <span style="color: yellow">Lib --publish api api.c</span>
+<span style="color: cyan">    9ms </span>[p] <span style="color: yellow">Publish [--hash, --alias=&lt;lib&gt;api] lib [libapi.a]</span>
+<span style="color: cyan">    9ms </span>[p] <span style="color: yellow">Executable --test test-api test-api.c</span>
+<span style="color: cyan">    9ms </span>[p] <span style="color: yellow">rulebase-epilog .</span>
 </pre>
 <h2 id="print-target-rules-when-building">Print target rules when building</h2>
 <pre><code>r    Display rules when triggered
@@ -305,15 +305,7 @@ D    Dynamic dependencies (detailed)
 <pre>
 <span style="color: yellow">$ touch api.h</span>
 <span style="color: yellow">$ tmake -dr --jobs=1</span>
-<span style="color: cyan">   14ms </span>[r] <span style="color: yellow">Rule for test-api.o</span>
-<span style="color: yellow">-- test-api.o --------------------------------------------------</span>
-@build.spec:10
-test-api.o [dyndep]: test-api.c
-local=.
-	 gcc -Iobjdir/publish/include -I. -Iobjdir -O2  -c $inputs -o $outputs
-
-    Cc                test-api.o 
-<span style="color: cyan">   39ms </span>[r] <span style="color: yellow">Rule for api.o</span>
+<span style="color: cyan">   10ms </span>[r] <span style="color: yellow">Rule for api.o</span>
 <span style="color: yellow">-- api.o -------------------------------------------------------</span>
 @build.spec:8
 api.o [dyndep]: api.c
@@ -321,7 +313,15 @@ local=.
 	 gcc -Iobjdir/publish/include -I. -Iobjdir -O2  -c $inputs -o $outputs
 
     Cc                api.o 
-<span style="color: cyan">   61ms </span>[r] <span style="color: yellow">Rule for libapi.a</span>
+<span style="color: cyan">   34ms </span>[r] <span style="color: yellow">Rule for test-api.o</span>
+<span style="color: yellow">-- test-api.o --------------------------------------------------</span>
+@build.spec:10
+test-api.o [dyndep]: test-api.c
+local=.
+	 gcc -Iobjdir/publish/include -I. -Iobjdir -O2  -c $inputs -o $outputs
+
+    Cc                test-api.o 
+<span style="color: cyan">   59ms </span>[r] <span style="color: yellow">Rule for libapi.a</span>
 <span style="color: yellow">-- libapi.a ----------------------------------------------------</span>
 @build.spec:8
 libapi.a: api.o
@@ -329,7 +329,7 @@ local=.
 	ar cr $outputs $inputs &amp;&amp; ranlib $outputs
 
     Ar                libapi.a 
-<span style="color: cyan">  108ms </span>[r] <span style="color: yellow">Rule for test-api</span>
+<span style="color: cyan">  106ms </span>[r] <span style="color: yellow">Rule for test-api</span>
 <span style="color: yellow">-- test-api ----------------------------------------------------</span>
 @build.spec:10
 test-api: test-api.o libapi.a
@@ -337,7 +337,7 @@ local=.
 	gcc   -o $outputs $inputs  
 
     Link              test-api 
-<span style="color: cyan">Built 4 of 5 target(s) in 0.30 seconds</span>
+<span style="color: cyan">Built 4 of 5 target(s) in 0.31 seconds</span>
 </pre>
 
     </div>
